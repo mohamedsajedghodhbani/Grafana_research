@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --chart-grid: #e2e8f0;
+  --chart-tick: #64748b;
+  --chart-tooltip-bg: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #070b14;
+  --surface: #0f1624;
+  --surface-muted: #131c2d;
+  --border: #1e293b;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --chart-grid: #1e293b;
+  --chart-tick: #94a3b8;
+  --chart-tooltip-bg: #111827;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(79, 70, 229, 0.18);
+}
+
+/* Slim, unobtrusive scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border bg-[var(--surface)] shadow-card;
+    border-color: var(--border);
+  }
+  .card-muted {
+    @apply rounded-2xl border bg-[var(--surface-muted)];
+    border-color: var(--border);
+  }
+  .label-caps {
+    @apply text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)];
+  }
+  .focus-ring {
+    @apply outline-none ring-offset-2 ring-offset-[var(--bg)] focus-visible:ring-2 focus-visible:ring-indigo-500;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors focus-ring disabled:cursor-not-allowed disabled:opacity-50;
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .btn:hover {
+    background: var(--surface-muted);
+  }
+  .btn-primary {
+    @apply border-transparent bg-indigo-600 text-white hover:bg-indigo-700;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent hover:bg-black/5 dark:hover:bg-white/5;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium;
+    border-color: var(--border);
+    background: var(--surface-muted);
+    color: var(--text-muted);
+  }
+  .input {
+    @apply h-9 w-full rounded-xl border bg-[var(--surface)] px-3 text-xs text-[var(--text)] placeholder:text-[var(--text-muted)] focus-ring;
+    border-color: var(--border);
+  }
+  .table-head {
+    @apply whitespace-nowrap px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--text-muted)];
+  }
+  .table-cell {
+    @apply whitespace-nowrap px-3 py-2 text-xs text-[var(--text)];
+  }
+}
+
+/* Recharts text adapts to theme */
+.recharts-cartesian-axis-tick-value,
+.recharts-polar-angle-axis-tick-value,
+.recharts-legend-item-text {
+  fill: var(--chart-tick) !important;
+}
+.recharts-cartesian-grid line {
+  stroke: var(--chart-grid);
+}
+.recharts-tooltip-cursor {
+  fill: rgba(100, 116, 139, 0.08);
+}
+
+/* Subtle page entrance */
+.page-enter {
+  animation: fade-up 0.35s ease-out both;
+}
+
+/* Print / PDF report */
+@media print {
+  @page {
+    margin: 12mm;
+    size: A4;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-report {
+    display: block !important;
+  }
+  .print-report .card {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+  .print-break {
+    break-before: page;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
